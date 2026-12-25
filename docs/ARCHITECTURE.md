@@ -82,7 +82,7 @@ src/engines/products/estateDocument.ts  (buildEstateDocument — document root)
   │         └─ ordered sections per flavor (assessment or ops)
   │
   └──▶ src/hooks/useExport.ts
-        │  MAIN THREAD — pptxgenjs is not Web-Worker-safe
+        │  MAIN THREAD — pptxgenjs-plus is not Web-Worker-safe
         ├─ buildExportModel(view, flavor, theme, t, locale)  → ExportModel  (pure)
         ├─ buildPptx(model, theme)    → ArrayBuffer  (dynamic import — stays out of main bundle)
         └─ assembleHtml(model, theme) → string       (static import)
@@ -351,20 +351,20 @@ values are already translated; the export renderers receive no `TFn`.
 
 ### PPTX (`src/engines/export/pptx/builder.ts`)
 
-`buildPptx(model, theme): Promise<ArrayBuffer>` — builds a pptxgenjs presentation:
+`buildPptx(model, theme): Promise<ArrayBuffer>` — builds a pptxgenjs-plus presentation:
 
 - Title slide: customer, subtitle, footer note.
 - Executive summary slide: four hero KPIs in a 2×2 band.
 - One content slide per `ExportSection` via `addSection()` (KPI band → chart → table → notes).
-  - Charts are native pptxgenjs `addChart` calls (`doughnut` for pie, `bar`); colours from the
+  - Charts are native pptxgenjs-plus `addChart` calls (`doughnut` for pie, `bar`); colours from the
     active palette.
   - Tables use `addTable` with `autoPage: true`; caption rendered below the table.
   - All text uses `fontFace: 'Arial'`.
 - Returns `await pptx.write({ outputType: 'arraybuffer' })`.
 
-**Deliberate main-thread execution:** `pptxgenjs` is not Web-Worker-safe (it references `document`
+**Deliberate main-thread execution:** `pptxgenjs-plus` is not Web-Worker-safe (it references `document`
 internally). A ~15-slide deck generates in well under a second. `useExport` dynamically imports
-`builder.ts` (`await import('../engines/export/pptx/builder')`) so pptxgenjs + jszip are excluded
+`builder.ts` (`await import('../engines/export/pptx/builder')`) so pptxgenjs-plus + @node-projects/jszip are excluded
 from the initial bundle and only loaded when the user requests a PPTX export.
 
 ### HTML (`src/engines/export/html/assembleHtml.ts`)
@@ -413,7 +413,7 @@ formatBytes(bytes, locale)  // base-10 (GB/TB)
 ### Theme (`src/theme/`)
 
 `src/theme/palette.ts` exports two named palette objects, `LIGHT` and `DARK`, each typed as
-`Palette`. All colour values are sRGB hex (zrender and pptxgenjs cannot parse `oklch()`). The
+`Palette`. All colour values are sRGB hex (zrender and pptxgenjs-plus cannot parse `oklch()`). The
 "Midnight Executive" palette includes `bg`, `surface`, `ink`, `muted`, `line`, `accent`, `ok`,
 `warn`, `bad`, `excluded`, and a `series` array of six chart colours.
 
@@ -452,7 +452,7 @@ worker: { format: 'es' }   // parser.worker compiled as ES module
 ```
 
 `manualChunks`: any module path containing `echarts` or `zrender` goes into an `'echarts'` chunk,
-keeping ECharts out of the main application bundle. pptxgenjs is excluded from the initial load by
+keeping ECharts out of the main application bundle. pptxgenjs-plus is excluded from the initial load by
 the dynamic `import()` in `useExport`.
 
 ### Vitest (`vitest.config.ts`)
@@ -504,6 +504,6 @@ This codebase is a **fresh repo with the same stack** as the sibling project
 | Vite / Biome / Vitest / CI config skeleton | `src/components/dashboard/` (all section components) |
 | Supply-chain check script (xlsx CDN pin + telemetry denylist) | Dual-theme PPTX palette (vatlas is light-only) |
 
-Notable deviation from vatlas: **PPTX export runs on the main thread** because pptxgenjs is not
+Notable deviation from vatlas: **PPTX export runs on the main thread** because pptxgenjs-plus is not
 Web-Worker-safe. vatlas used a dedicated export worker; that pattern is preserved for the HTML path
 but intentionally dropped for PPTX.

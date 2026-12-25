@@ -48,7 +48,7 @@ Key capabilities:
 | i18n               | react-i18next / i18next                       | ^17.0.8 / ^26.3.1 |
 | Charts             | ECharts (SVG renderer, tree-shaken)           | ^5.6.0            |
 | Spreadsheet        | SheetJS xlsx — **CDN tarball pin** (see note) | 0.20.3            |
-| Slides             | pptxgenjs                                     | ^4.0.1            |
+| Slides             | pptxgenjs-plus                                     | ^4.4.2            |
 | Formatter / linter | Biome                                         | ^2.0.0            |
 | Test runner        | Vitest                                        | ^2.1.0            |
 

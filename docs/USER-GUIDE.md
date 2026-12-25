@@ -182,7 +182,7 @@ The export buttons appear in the header bar once a workbook has been loaded. Bot
 
 Click **"Export PPTX"** to download a native PowerPoint slide deck.
 
-- The deck is generated on the main thread; the export code (pptxgenjs) is dynamically imported when you click, so it stays out of the initial page load. A deck builds in well under a second.
+- The deck is generated on the main thread; the export code (pptxgenjs-plus) is dynamically imported when you click, so it stays out of the initial page load. A deck builds in well under a second.
 - Slides are ordered according to the active flavor.
 - In-use asset types appear in the coverage breakdown; asset types that are present but not protecting anything (idle agents) appear on a single consolidated slide. No slide is generated for an unused asset type.
 - All lists in the deck are capped at the top 25 entries; a **"Top 25 of N"** caption is printed on each affected slide.

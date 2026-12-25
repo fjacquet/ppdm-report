@@ -178,7 +178,7 @@ The deck filename follows the pattern `ppdm-report_<customer>_<ISO date>.pptx`.
 
 | ID | Requirement |
 |---|---|
-| FR-PX-1 | Generate PPTX using pptxgenjs, off the main thread in a Web Worker. |
+| FR-PX-1 | Generate PPTX using pptxgenjs-plus, off the main thread in a Web Worker. |
 | FR-PX-2 | Apply **dual-theme** palette ("Midnight Executive" light or dark) matching the resolved web theme at export time. |
 | FR-PX-3 | Use **Arial** for all text. |
 | FR-PX-4 | Omit conditional slides when their data is empty or all types are in use. |

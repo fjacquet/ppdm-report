@@ -1,4 +1,4 @@
-import pptxgen from 'pptxgenjs'
+import pptxgen from 'pptxgenjs-plus'
 import { DARK, LIGHT, type Palette } from '../../../theme/palette'
 import { toneHex } from '../tone'
 import type {
@@ -129,7 +129,7 @@ function drawDonut(slide: Slide, x: number, y: number, d: number, donut: DeckDon
     [
       {
         name: 'c',
-        labels: donut.slices.map((_, i) => String(i)),
+        labels: [donut.slices.map((_, i) => String(i))],
         values: donut.slices.map((s) => s.value),
       },
     ],
