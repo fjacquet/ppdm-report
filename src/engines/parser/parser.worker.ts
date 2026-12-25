@@ -4,8 +4,7 @@ import { normalizeWorkbook } from './normalizeWorkbook'
 
 export type ParseRequest = { id: number; buffer: ArrayBuffer }
 export type ParseResponse =
-  | { id: number; ok: true; result: RawWorkbook }
-  | { id: number; ok: false; error: string }
+  { id: number; ok: true; result: RawWorkbook } | { id: number; ok: false; error: string }
 
 self.onmessage = (e: MessageEvent<ParseRequest>) => {
   // Defense-in-depth: a dedicated worker can only be reached by the same-origin

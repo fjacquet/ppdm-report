@@ -71,7 +71,7 @@ export function useExport(doc: EstateDocument | null) {
       const stamp = new Date().toISOString().slice(0, 10)
       const base = `${SLUG[product]}-report_${sanitize(estate.combined.meta.customer)}_${stamp}`
       if (kind === 'pptx') {
-        // Dynamically imported so pptxgenjs + jszip stay out of the main bundle.
+        // dynamically imported so pptxgenjs-plus + @node-projects/jszip stay out of the main bundle.
         const { buildPptx } = await import('../engines/export/pptx/builder')
         download(await buildPptx(model, resolved), `${base}.pptx`, PPTX_MIME)
       } else {
